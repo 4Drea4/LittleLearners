@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Little Learners Academy offers hands-on early learning and structured in-home childcare in a warm, engaging setting.">
+<title>Little Learners Academy | Big ideas begin little</title>
+<style>
+:root{
+  --blue:#3157c8; --blue-dark:#203d9a; --yellow:#ffd45e; --coral:#f27d68;
+  --lilac:#c9b9ef; --mint:#c9e7d7; --cream:#fffaf1; --ink:#202b43;
+  --muted:#667087; --white:#fff; --line:#e9e6df; --shadow:0 18px 55px rgba(40,55,95,.12);
+  --radius:26px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,"Avenir Next",Avenir,"Segoe UI",sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit}
+.container{width:min(1160px,calc(100% - 44px));margin:auto}
+.announcement{background:var(--blue);color:#fff;text-align:center;padding:9px 15px;font-size:.78rem;font-weight:700;letter-spacing:.07em}
+header{position:sticky;top:0;z-index:50;background:rgba(255,250,241,.94);backdrop-filter:blur(12px);border-bottom:1px solid rgba(32,43,67,.08)}
+.nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:-.045em;font-size:1.08rem;line-height:1.05}
+.logo-mark{width:45px;height:45px;border-radius:15px;background:var(--yellow);display:grid;place-items:center;color:var(--blue);font-size:1.55rem;transform:rotate(-7deg)}
+.logo small{display:block;color:var(--muted);font-size:.61rem;letter-spacing:.15em;text-transform:uppercase;margin-top:6px;font-weight:750}
+.nav-links{display:flex;align-items:center;gap:28px;font-size:.9rem;font-weight:700;color:#46516a}
+.nav-links a:hover{color:var(--blue)}
+.pill,.button{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;padding:13px 21px;background:var(--coral);color:#202b43;font-weight:850;cursor:pointer;transition:.2s}
+.pill:hover,.button:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(242,125,104,.24)}
+.menu{display:none;border:1px solid var(--line);border-radius:12px;background:white;padding:9px 12px;color:var(--ink)}
+.hero{padding:75px 0 80px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:360px;height:360px;border-radius:50%;background:var(--lilac);opacity:.38;left:-230px;top:40px}
+.hero:after{content:"";position:absolute;width:130px;height:130px;border:22px solid var(--mint);border-radius:50%;right:-85px;bottom:15px}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center;position:relative;z-index:1}
+.kicker{display:inline-flex;align-items:center;gap:8px;background:#f2eafa;color:var(--blue-dark);border-radius:999px;padding:8px 14px;font-size:.73rem;font-weight:900;letter-spacing:.11em;text-transform:uppercase}
+.kicker b{color:var(--coral);font-size:1rem}
+h1,h2,h3,p{margin-top:0}
+h1{font-family:Georgia,serif;font-weight:700;letter-spacing:-.055em;font-size:clamp(3.6rem,6.7vw,6.25rem);line-height:.96;margin:22px 0}
+h1 span{color:var(--blue);font-style:italic}
+.hero-copy{font-size:1.08rem;max-width:520px;color:var(--muted);margin-bottom:28px}
+.actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.button{background:var(--blue);color:white;padding:15px 24px}
+.button:hover{background:var(--blue-dark)}
+.link{font-weight:850;color:var(--blue);border-bottom:2px solid var(--yellow);padding-bottom:3px}
+.trust-line{margin-top:27px;color:var(--muted);font-size:.83rem;font-weight:650}
+.hero-visual{height:500px;position:relative}
+.hero-photo{position:absolute;inset:25px 25px 30px 35px;border-radius:44% 44% 28px 28px;overflow:hidden;background:var(--mint);box-shadow:var(--shadow);border:8px solid white}
+.hero-photo img{width:100%;height:100%;object-fit:cover}
+.sticker{position:absolute;display:grid;place-items:center;text-align:center;font-weight:900;line-height:1.15;box-shadow:var(--shadow);z-index:3}
+.sticker-yellow{width:125px;height:125px;background:var(--yellow);border-radius:50%;top:0;right:0;transform:rotate(9deg);font-family:Georgia,serif;font-size:1.18rem}
+.sticker-coral{width:125px;height:110px;background:var(--coral);border-radius:27px 27px 27px 5px;left:0;bottom:15px;transform:rotate(-7deg);font-size:.88rem}
+.doodle{position:absolute;color:var(--blue);font-size:3rem;right:12px;bottom:10px;transform:rotate(18deg)}
+.section{padding:88px 0}
+.section-head{max-width:700px;margin-bottom:38px}
+.overline{font-size:.75rem;text-transform:uppercase;letter-spacing:.16em;font-weight:900;color:var(--blue);margin-bottom:11px}
+h2{font-family:Georgia,serif;font-size:clamp(2.45rem,4.4vw,3.8rem);line-height:1.05;letter-spacing:-.045em;margin-bottom:15px}
+.section-head p{color:var(--muted);font-size:1rem;max-width:620px}
+.features{background:#fff}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.feature{padding:29px;border-radius:var(--radius);border:1px solid var(--line);background:var(--cream);min-height:250px;position:relative;overflow:hidden}
+.feature:nth-child(2){background:#f2effb}
+.feature:nth-child(3){background:#eef7f1}
+.feature-icon{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;font-size:1.55rem;background:var(--yellow);margin-bottom:24px}
+.feature:nth-child(2) .feature-icon{background:var(--lilac)}
+.feature:nth-child(3) .feature-icon{background:var(--mint)}
+.feature h3{font:700 1.4rem Georgia,serif;margin-bottom:10px}
+.feature p{color:var(--muted);font-size:.93rem;margin:0}
+.feature-number{position:absolute;right:18px;top:12px;font:italic 2.5rem Georgia,serif;color:rgba(49,87,200,.14)}
+.day{background:var(--yellow)}
+.day-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:65px;align-items:start}
+.day-intro p{color:#5e5c55}
+.day-intro .overline{color:var(--blue-dark)}
+.schedule{background:rgba(255,255,255,.78);border-radius:25px;padding:12px 28px;box-shadow:0 12px 30px rgba(76,64,34,.07)}
+.schedule-row{display:grid;grid-template-columns:115px 1fr;gap:18px;padding:19px 0;border-bottom:1px solid rgba(32,43,67,.1)}
+.schedule-row:last-child{border:0}
+.schedule time{color:var(--blue);font-weight:900;font-size:.85rem}
+.schedule strong{display:block;margin-bottom:3px}
+.schedule span{font-size:.9rem;color:var(--muted)}
+.values{background:var(--blue);color:#fff;position:relative;overflow:hidden}
+.values:after{content:"✳";position:absolute;right:4%;top:-110px;font-size:370px;color:rgba(255,255,255,.07)}
+.values-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;z-index:1}
+.values .overline{color:var(--yellow)}
+.values p{color:rgba(255,255,255,.8);max-width:520px}
+.values-list{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.value{border-top:1px solid rgba(255,255,255,.35);padding-top:13px;font-weight:750}
+.value span{color:var(--yellow);margin-right:8px}
+.about-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:60px;align-items:center}
+.about-photo{height:420px;border-radius:30px;overflow:hidden;position:relative;background:var(--lilac)}
+.about-photo img{width:100%;height:100%;object-fit:cover}
+.about-photo:after{content:"";position:absolute;inset:14px;border:2px solid rgba(255,255,255,.65);border-radius:22px;pointer-events:none}
+.about-copy p{color:var(--muted)}
+.callout{background:#f2effb;border-left:5px solid var(--coral);border-radius:0 16px 16px 0;padding:17px 20px;margin-top:22px;color:#46516a;font-weight:750}
+.faq{background:#fff}
+.faq-list{max-width:850px;border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;list-style:none;font-weight:800;display:flex;justify-content:space-between;gap:18px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"＋";color:var(--blue);font-size:1.15rem}
+details[open] summary:after{content:"−"}
+details p{color:var(--muted);margin:12px 30px 0 0}
+.contact{padding:85px 0}
+.contact-box{background:#f2effb;border-radius:32px;padding:clamp(28px,5vw,58px);display:grid;grid-template-columns:.9fr 1.1fr;gap:50px}
+.contact-copy p{color:var(--muted)}
+.contact-info{margin-top:24px;color:var(--blue-dark);font-size:.92rem;line-height:1.9}
+.form{display:grid;gap:13px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+label{display:block;font-size:.78rem;font-weight:850;color:#46516a;margin-bottom:5px}
+input,textarea{width:100%;border:1px solid #dcd7e8;border-radius:12px;background:#fff;padding:13px 14px;outline:none;color:var(--ink)}
+input:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(49,87,200,.12)}
+textarea{min-height:105px;resize:vertical}
+.hint{font-size:.75rem;color:var(--muted);margin:0}
+footer{background:#202b43;color:white;padding:28px 0}
+.footer{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer p{margin:0;color:rgba(255,255,255,.65);font-size:.8rem}
+footer .logo small{color:#c6cddd}
+.footer-links{display:flex;gap:20px;font-size:.85rem;color:rgba(255,255,255,.8)}
+@media(max-width:850px){
+ .hero-grid,.day-grid,.values-grid,.about-grid,.contact-box{grid-template-columns:1fr;gap:38px}
+ .hero-visual{max-width:600px;width:100%;margin:auto;height:440px}
+ .feature-grid{grid-template-columns:1fr}
+ .day-grid{gap:28px}
+}
+@media(max-width:650px){
+ .container{width:calc(100% - 32px)}
+ .nav{height:72px}
+ .menu{display:block}
+ .nav-links{display:none;position:absolute;top:72px;left:0;right:0;background:var(--cream);padding:20px 24px 24px;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:18px}
+ .nav-links.open{display:flex}
+ .hero{padding:52px 0 65px}
+ h1{font-size:clamp(3.4rem,15vw,5rem)}
+ .hero-visual{height:350px}
+ .hero-photo{inset:20px 17px 20px 25px}
+ .sticker-yellow{width:95px;height:95px;font-size:.95rem}
+ .sticker-coral{width:100px;height:88px;font-size:.78rem}
+ .section{padding:66px 0}
+ .schedule{padding:8px 18px}
+ .schedule-row{grid-template-columns:88px 1fr;gap:12px}
+ .values-list{grid-template-columns:1fr}
+ .about-photo{height:330px}
+ .form-row{grid-template-columns:1fr}
+ .footer{align-items:flex-start;flex-direction:column}
+}
+</style>
+</head>
+<body>
+<div class="announcement">A little place for big discoveries&nbsp; ✦ &nbsp;Welcome to Little Learners Academy</div>
+<header>
+  <div class="container nav">
+    <a class="logo" href="#home"><span class="logo-mark">✳</span><span>Little Learners Academy<small>In-home childcare · Early learning</small></span></a>
+    <button class="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="toggleMenu()">Menu ☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#approach" onclick="closeMenu()">Our approach</a><a href="#day" onclick="closeMenu()">A day here</a><a href="#about" onclick="closeMenu()">About</a><a href="#faq" onclick="closeMenu()">FAQs</a>
+      <a class="pill" href="#contact" onclick="closeMenu()">Ask about enrollment</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="hero" id="home">
+ <div class="container hero-grid">
+  <div>
+   <span class="kicker"><b>✦</b> Care with a little curiosity</span>
+   <h1>Big ideas begin <span>little.</span></h1>
+   <p class="hero-copy">A thoughtful in-home childcare experience where little hands stay busy, curious minds keep growing, and every day has a rhythm. Children learn through doing, with guided activities and room to be wonderfully themselves.</p>
+   <div class="actions"><a class="button" href="#contact">Find out about care</a><a class="link" href="#approach">Explore our approach</a></div>
+   <p class="trust-line">Hands-on learning · Meaningful play · A structured day</p>
+  </div>
+  <div class="hero-visual">
+   <div class="hero-photo"><img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=1100&q=85" alt="Young child focused on a creative activity"></div>
+   <div class="sticker sticker-yellow">Curious<br>by nature!</div>
+   <div class="sticker sticker-coral">Little hands.<br>Big discoveries.</div>
+   <div class="doodle">✳</div>
+  </div>
+ </div>
+</section>
+
+<section class="section features" id="approach">
+ <div class="container">
+  <div class="section-head"><div class="overline">Learning that comes to life</div><h2>Not just keeping busy. Growing through the day.</h2><p>Children learn best when they can take part. We make room for active discovery, early learning, and the everyday skills that help children become more confident and capable.</p></div>
+  <div class="feature-grid">
+   <article class="feature"><span class="feature-number">01</span><div class="feature-icon">🖍️</div><h3>Make, touch & explore</h3><p>Art, sensory play, building, simple science, and creative projects give children a chance to experiment and learn with their hands.</p></article>
+   <article class="feature"><span class="feature-number">02</span><div class="feature-icon">📖</div><h3>Build early skills</h3><p>Stories, letters, numbers, language, music, and problem-solving are part of age-appropriate guided activities and daily play.</p></article>
+   <article class="feature"><span class="feature-number">03</span><div class="feature-icon">🌼</div><h3>Grow with confidence</h3><p>Children practice sharing, communicating, making choices, following routines, and doing more for themselves as they grow.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="section day" id="day">
+ <div class="container day-grid">
+  <div class="day-intro"><div class="overline">The shape of a day</div><h2>A steady rhythm, with something new to discover.</h2><p>A consistent routine helps children feel comfortable and know what to expect. The day balances guided learning with play, meals, rest, and time to reset. Activities and timing can be adjusted for the ages and needs of the children enrolled.</p><a class="link" href="#contact">Ask us about the schedule</a></div>
+  <div class="schedule">
+   <div class="schedule-row"><time>Morning</time><div><strong>Arrive & settle in</strong><span>Warm welcomes, free-choice play, and time to ease into the day.</span></div></div>
+   <div class="schedule-row"><time>Learning time</time><div><strong>Gather, listen & create</strong><span>Stories, songs, early learning, and hands-on activities.</span></div></div>
+   <div class="schedule-row"><time>Midday</time><div><strong>Eat & recharge</strong><span>Mealtime, everyday independence, and a chance to slow down.</span></div></div>
+   <div class="schedule-row"><time>Afternoon</time><div><strong>Play & discover</strong><span>Creative play, movement, outdoor time when available, and exploration.</span></div></div>
+   <div class="schedule-row"><time>Later day</time><div><strong>Wind down & reconnect</strong><span>Calmer activities, tidy-up, and getting ready to head home.</span></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="section values">
+ <div class="container values-grid">
+  <div><div class="overline">What families can expect</div><h2>Small moments make a big difference.</h2><p>We want children to feel known, included, and encouraged. That means noticing their progress, giving them time to work things out, and making sure care feels personal as well as purposeful.</p></div>
+  <div class="values-list">
+   <div class="value"><span>✳</span> Attentive, caring supervision</div><div class="value"><span>✳</span> Age-appropriate activities</div>
+   <div class="value"><span>✳</span> Predictable daily routines</div><div class="value"><span>✳</span> Social skills through play</div>
+   <div class="value"><span>✳</span> Creative, active learning</div><div class="value"><span>✳</span> Open family communication</div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="about">
+ <div class="container about-grid">
+  <div class="about-photo"><img src="https://images.unsplash.com/photo-1472162072942-cd5147eb3902?auto=format&fit=crop&w=1000&q=85" alt="Children spending time together in a playful learning environment"></div>
+  <div class="about-copy"><div class="overline">Welcome to our little academy</div><h2>A home setting. A whole lot to learn.</h2><p>Little Learners Academy brings together the comfort of an in-home setting and the intention of an early-learning environment. Our goal is to give children a welcoming place to build relationships, practice new skills, and enjoy the process of learning.</p><p>Some days the big moment is recognizing a letter. Other days it is learning to take turns, finishing a puzzle, or finding the words to share an idea. We value those steps, too.</p><div class="callout">Every child is learning something. We make space for those little breakthroughs.</div></div>
+ </div>
+</section>
+
+<section class="section faq" id="faq">
+ <div class="container"><div class="section-head"><div class="overline">A few helpful details</div><h2>Questions are always welcome.</h2><p>Here are a few things families may want to know before reaching out.</p></div>
+  <div class="faq-list">
+   <details><summary>What ages do you care for?</summary><p>Add the age range served by Little Learners Academy here. Families can contact you to confirm whether the program is a fit for their child's age.</p></details>
+   <details><summary>What are your hours and days of operation?</summary><p>Add your operating days, hours, and arrival or pickup guidelines here.</p></details>
+   <details><summary>What kinds of activities do children do?</summary><p>Activities may include stories, early literacy and number experiences, art, sensory exploration, music, movement, building, and guided play. Update this answer to reflect your actual program.</p></details>
+   <details><summary>How do I ask about enrollment?</summary><p>Send an inquiry below with your child's age and the care you are looking for. You can then follow up with families about availability and next steps.</p></details>
+  </div>
+ </div>
+</section>
+
+<section class="contact" id="contact">
+ <div class="container contact-box">
+  <div class="contact-copy"><div class="overline">Let's get acquainted</div><h2>Could this be the right place for your little learner?</h2><p>Tell us a little about your family and what you need. We'd love to answer your questions and share more about Little Learners Academy.</p><div class="contact-info"><strong>Little Learners Academy</strong><br>[City / neighborhood]<br>[Phone number]<br>[Email address]</div></div>
+  <form class="form" id="inquiryForm">
+   <div class="form-row"><div><label for="parentName">Your name</label><input id="parentName" name="parentName" required placeholder="Parent or guardian"></div><div><label for="email">Email address</label><input id="email" name="email" type="email" required placeholder="you@example.com"></div></div>
+   <div class="form-row"><div><label for="childAge">Child's age</label><input id="childAge" name="childAge" placeholder="e.g. 2 years"></div><div><label for="startDate">When are you looking to start?</label><input id="startDate" name="startDate" placeholder="e.g. April 2027"></div></div>
+   <div><label for="message">A little more about what you need</label><textarea id="message" name="message" placeholder="Questions, schedule needs, or anything you'd like us to know."></textarea></div>
+   <button class="button" type="submit">Send an inquiry</button>
+   <p class="hint">Before publishing, connect this form to your email or website form service. The preview currently prepares an email draft.</p>
+  </form>
+ </div>
+</section>
+</main>
+<footer><div class="container footer"><a class="logo" href="#home"><span class="logo-mark">✳</span><span>Little Learners Academy<small>In-home childcare · Early learning</small></span></a><p>© <span id="year"></span> Little Learners Academy. All rights reserved.</p><div class="footer-links"><a href="#approach">Our approach</a><a href="#contact">Contact</a></div></div></footer>
+<script>
+const nav=document.getElementById('navLinks'), menu=document.querySelector('.menu');
+function toggleMenu(){const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'Close ×':'Menu ☰'}
+function closeMenu(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='Menu ☰'}
+document.getElementById('year').textContent=new Date().getFullYear();
+document.getElementById('inquiryForm').addEventListener('submit',e=>{
+ e.preventDefault();const d=new FormData(e.currentTarget);
+ const recipient='YOUR-EMAIL@example.com'; // Replace with your daycare email before publishing.
+ if(recipient==='YOUR-EMAIL@example.com'){alert('Add your academy email address in the website code before publishing.');return}
+ const subject=encodeURIComponent('Childcare inquiry | Little Learners Academy');
+ const body=encodeURIComponent(`Name: ${d.get('parentName')}\nEmail: ${d.get('email')}\nChild age: ${d.get('childAge')}\nDesired start: ${d.get('startDate')}\n\nMessage: ${d.get('message')}`);
+ location.href=`mailto:${recipient}?subject=${subject}&body=${body}`;
+});
+</script>
+</body>
+</html>
